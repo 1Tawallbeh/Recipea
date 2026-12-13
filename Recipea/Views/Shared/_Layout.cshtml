@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="@(L.IsArabic ? "ar" : "en")" dir="@(L.IsArabic ? "rtl" : "ltr")" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Recipea</title>
+    @if (L.IsArabic)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex">
+        <nav class="sidebar p-3">
+            <a class="brand mb-4 d-block" asp-controller="Home" asp-action="Index">Recipea</a>
+
+            <div class="menu-title">@L.T("MAIN MENU")</div>
+            <a class="side-link" asp-controller="Recipes" asp-action="Index">@L.T("All Recipes")</a>
+            <a class="side-link" asp-controller="Recipes" asp-action="Favorites">@L.T("Favorites")</a>
+            <a class="side-link" asp-controller="Recipes" asp-action="Create">@L.T("New Recipe")</a>
+
+            <div class="menu-title mt-3">@L.T("TOOLS")</div>
+            <a class="side-link" asp-controller="Shopping" asp-action="Index">@L.T("Shopping List")</a>
+            <a class="side-link" asp-controller="Calculator" asp-action="Index">@L.T("Calculator")</a>
+            <a class="side-link" asp-controller="Planner" asp-action="Index">@L.T("Meal Planner")</a>
+
+            <div class="menu-title mt-3">@L.T("OTHER")</div>
+            <a class="side-link" asp-controller="Home" asp-action="Help">@L.T("Help")</a>
+
+            <a class="btn btn-sm btn-outline-secondary w-100 mt-4"
+               asp-controller="Home" asp-action="SetLanguage"
+               asp-route-lang="@(L.IsArabic ? "en" : "ar")"
+               asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                @(L.IsArabic ? "English" : "العربية")
+            </a>
+        </nav>
+
+        <main class="flex-grow-1 p-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipea - Project Presentation</title>
+<meta name="claude:search" content="A 14-slide interactive presentation for Recipea, a recipe manager web app built with ASP.NET Core MVC. Viewers step through the project idea, a clickable user-flow diagram, the MVC structure and a slide for each screen with real screenshots in English and Arabic. Dark slides with orange accents, a live calorie calculator and a before-after slider comparing the two languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face { font-family: 'BalooLocal'; src: url('fonts/BalooBhaijaan2-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'BalooLocal'; src: url('fonts/BalooBhaijaan2-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'BalooLocal'; src: url('fonts/BalooBhaijaan2-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'BalooLocal'; src: url('fonts/BalooBhaijaan2-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'BalooLocal'; src: url('fonts/BalooBhaijaan2-ExtraBold.ttf'); font-weight: 800; }
+
+:root {
+  --bg: #141824;
+  --panel: #1f2533;
+  --panel2: #272e3f;
+  --line: #333b4f;
+  --text: #e6e9f0;
+  --muted: #8a93a8;
+  --orange: #f97316;
+  --orange2: #fdba74;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #0d1017;
+  color: var(--text);
+  font-family: 'Baloo Bhaijaan 2', 'BalooLocal', sans-serif;
+  overflow: hidden;
+}
+
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+#stage {
+  width: 1280px; height: 720px;
+  position: relative;
+  background: radial-gradient(1200px 600px at 85% -10%, #2a1d16 0%, transparent 60%), var(--bg);
+  border-radius: 14px;
+  overflow: hidden;
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  padding: 56px 64px;
+  opacity: 0; visibility: hidden;
+  transform: translateX(40px);
+  transition: opacity .45s ease, transform .45s ease, visibility .45s;
+}
+.slide.active { opacity: 1; visibility: visible; transform: none; }
+.slide.past { transform: translateX(-40px); }
+
+.kicker { color: var(--orange); font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+h1 { font-size: 64px; font-weight: 800; line-height: 1.05; }
+h2 { font-size: 40px; font-weight: 800; line-height: 1.15; }
+.ar { direction: rtl; text-align: left; color: var(--muted); font-weight: 500; }
+h2 + .ar { font-size: 22px; margin-top: 2px; }
+.orange { color: var(--orange); }
+p.lead { font-size: 21px; color: #c3c9d6; line-height: 1.55; }
+
+.topbar { position: absolute; top: 18px; right: 22px; display: flex; gap: 8px; z-index: 20; }
+.chip-btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 14px; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+.chip-btn.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+.navbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 44px;
+  display: flex; align-items: center; justify-content: center; gap: 7px; z-index: 20;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); cursor: pointer; border: 0; transition: all .25s; }
+.dot.on { background: var(--orange); width: 26px; border-radius: 6px; }
+.arrow-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(31,37,51,.8); color: var(--text); font-size: 20px; cursor: pointer; opacity: .35; transition: opacity .2s;
+}
+.arrow-btn:hover { opacity: 1; }
+#prev { left: 10px; }
+#next { right: 10px; }
+.progress { position: absolute; top: 0; left: 0; height: 3px; background: var(--orange); transition: width .4s; z-index: 20; }
+.counter { position: absolute; bottom: 12px; right: 22px; color: var(--muted); font-size: 14px; z-index: 20; }
+
+.title-wrap { display: flex; height: 100%; align-items: center; gap: 70px; }
+.logo {
+  width: 200px; height: 200px; border-radius: 40px; background: #2b2f38;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 20px 60px rgba(249,115,22,.15);
+}
+.team { margin-top: 30px; border-collapse: collapse; font-size: 18px; min-width: 520px; }
+.team th { text-align: left; color: var(--muted); font-weight: 500; font-size: 14px; padding: 6px 14px; border-bottom: 1px solid var(--line); }
+.team td { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.team tr { transition: background .2s; }
+.team tbody tr:hover { background: var(--panel); }
+.team td.id { color: var(--orange2); font-variant-numeric: tabular-nums; }
+
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+.feature {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  cursor: pointer; transition: transform .2s, border-color .2s;
+}
+.feature:hover { transform: translateY(-4px); border-color: var(--orange); }
+.feature b { display: block; font-size: 19px; }
+.feature span { color: var(--muted); font-size: 15px; }
+.feature .ar { font-size: 15px; }
+
+#flow { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+#flow svg { position: absolute; inset: 0; pointer-events: none; }
+.node {
+  position: absolute; width: 150px; background: var(--panel); border: 1.5px solid var(--line);
+  border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s, opacity .2s;
+}
+.node img { width: 100%; height: 94px; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--line); }
+.node .lbl { padding: 5px 8px 6px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.node .lbl .ar { font-size: 12px; font-weight: 500; }
+.node:hover, .node.hl { transform: scale(1.06); border-color: var(--orange); box-shadow: 0 10px 30px rgba(249,115,22,.25); z-index: 5; }
+#flow.hovering .node:not(.hl) { opacity: .45; }
+.edge { fill: none; stroke: var(--orange); stroke-width: 2.2; transition: opacity .2s, stroke-width .2s; }
+#flow.hovering .edge:not(.hl) { opacity: .15; }
+.edge.hl { stroke-width: 3.2; }
+.elabel rect { fill: #0f131c; stroke: var(--line); }
+.elabel text { fill: var(--text); font-size: 12px; font-family: 'Baloo Bhaijaan 2', 'BalooLocal', sans-serif; font-weight: 600; }
+#flow.hovering .elabel:not(.hl) { opacity: .2; }
+.flow-hint { position: absolute; left: 64px; top: 112px; color: var(--muted); font-size: 15px; }
+
+.mvc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.layer {
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px;
+  cursor: pointer; transition: border-color .25s, background .25s; min-height: 330px;
+}
+.layer:hover, .layer.on { border-color: var(--orange); }
+.layer.on { background: #2a2420; }
+.layer h3 { font-size: 26px; font-weight: 800; }
+.layer .role { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+.layer ul { list-style: none; }
+.layer li {
+  font-family: Consolas, monospace; font-size: 14px; padding: 6px 10px; border-radius: 6px;
+  background: var(--panel2); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px;
+}
+.layer li small { font-family: 'Baloo Bhaijaan 2', 'BalooLocal', sans-serif; color: var(--muted); font-size: 13px; }
+.pipeline { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pipe-step {
+  padding: 8px 16px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line);
+  color: var(--muted); font-weight: 600; transition: all .3s;
+}
+.pipe-step.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+.pipe-arrow { color: var(--line); font-size: 20px; }
+.play-btn { margin-left: auto; }
+
+.screen { display: grid; grid-template-columns: 330px 1fr; gap: 36px; height: 100%; align-items: center; }
+.screen .info ul { list-style: none; margin-top: 22px; }
+.screen .info li { font-size: 18px; color: #c3c9d6; padding: 8px 0 8px 22px; position: relative; line-height: 1.4; }
+.screen .info li::before { content: ''; position: absolute; left: 2px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+.browser { background: #0f131c; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.browser .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #1b2030; }
+.browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4256; display: block; }
+.browser .bar .url { margin-left: 14px; flex: 1; background: #0f131c; border-radius: 6px; height: 18px; color: var(--muted); font-size: 11px; padding: 0 10px; line-height: 18px; font-family: Consolas, monospace; }
+.browser img { width: 100%; display: block; aspect-ratio: 1440 / 900; object-fit: cover; cursor: zoom-in; }
+.tabs { display: flex; gap: 8px; margin-top: 20px; }
+
+.calc { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.calc label { display: block; color: var(--muted); font-size: 14px; margin-top: 8px; }
+.calc input {
+  width: 100%; background: #10141e; border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 17px;
+}
+.calc .result { margin-top: 12px; font-size: 17px; }
+.calc .result b { color: var(--orange); font-size: 22px; }
+
+.compare { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1440 / 900; width: 100%; cursor: ew-resize; user-select: none; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare .top { clip-path: inset(0 50% 0 0); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--orange); transform: translateX(-50%); }
+.compare .handle::after {
+  content: '\2194'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.compare .tag { position: absolute; top: 12px; padding: 3px 12px; border-radius: 999px; background: rgba(0,0,0,.65); font-size: 14px; }
+.compare .tag.l { left: 12px; }
+.compare .tag.r { right: 12px; }
+
+.end { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+.end h1 { font-size: 84px; }
+
+#lightbox {
+  position: fixed; inset: 0; background: rgba(5,7,12,.92); display: none; align-items: center; justify-content: center;
+  z-index: 100; cursor: zoom-out; padding: 30px;
+}
+#lightbox.on { display: flex; }
+#lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div class="progress" id="progress"></div>
+    <div class="topbar">
+      <button class="chip-btn on" data-lang="en">EN</button>
+      <button class="chip-btn" data-lang="ar">عربي</button>
+    </div>
+
+    <section class="slide" data-id="title">
+      <div class="title-wrap">
+        <div class="logo">
+          <svg width="130" height="130" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 40c7-3 15-3 22 3 7-6 15-6 22-3v14c-7-3-15-3-22 3-7-6-15-6-22-3z" stroke="#f97316" stroke-width="3"/>
+            <path d="M32 43v14" stroke="#f97316" stroke-width="3"/>
+            <path d="M16 30c-4 0-6-3-6-6s3-6 6-5c1-4 4-6 8-6 3 0 5 1 6 3 2-1 6 0 7 3 2 4-1 8-5 8" stroke="#fff" stroke-width="2.6"/>
+            <path d="M18 30l2 6h12l2-6" stroke="#fff" stroke-width="2.6"/>
+            <ellipse cx="46" cy="16" rx="4.5" ry="6" stroke="#f97316" stroke-width="2.6"/>
+            <path d="M46 22v18" stroke="#f97316" stroke-width="2.6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="kicker">C# Visual Programming &middot; Project Phase 2</div>
+          <h1 style="margin-top:10px"><span class="orange">Recipea</span></h1>
+          <p class="lead" style="margin-top:8px">A recipe manager built with ASP.NET Core MVC</p>
+          <p class="ar" style="font-size:20px">تطبيق لتنظيم وحفظ وصفات الطعام</p>
+          <table class="team">
+            <thead><tr><th>#</th><th>Name</th><th>ID</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Hamza Burghal</td><td class="id">20222948</td></tr>
+              <tr><td>2</td><td>Jamil Awali</td><td class="id">20222919</td></tr>
+              <tr><td>3</td><td>Mohammed Tawallbeh</td><td class="id">20224310</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="idea">
+      <div class="kicker">Project Idea</div>
+      <h2>Organize and save food recipes</h2>
+      <div class="ar">فكرة المشروع</div>
+      <p class="lead" style="margin-top:20px; max-width: 1000px">
+        Users browse recipes with images, ratings and calories, add their own recipes with ingredients,
+        sort them into categories for easy searching, and save the ones they like to favorites.
+        Built-in tools help with shopping, calories and weekly meals.
+      </p>
+      <div class="features">
+        <div class="feature" data-goto="recipes"><b>Browse &amp; Search</b><span>Search and filter by category</span><div class="ar">تصفح وبحث</div></div>
+        <div class="feature" data-goto="details"><b>Recipe Details</b><span>Ingredients and steps</span><div class="ar">تفاصيل الوصفة</div></div>
+        <div class="feature" data-goto="create"><b>Add &amp; Edit</b><span>Create your own recipes</span><div class="ar">إضافة وتعديل</div></div>
+        <div class="feature" data-goto="favorites"><b>Favorites</b><span>Save what you like</span><div class="ar">المفضلة</div></div>
+        <div class="feature" data-goto="shopping"><b>Shopping List</b><span>Add a recipe's ingredients</span><div class="ar">قائمة التسوق</div></div>
+        <div class="feature" data-goto="calculator"><b>Calculator</b><span>Calories per serving</span><div class="ar">الحاسبة</div></div>
+        <div class="feature" data-goto="planner"><b>Meal Planner</b><span>A recipe for every meal</span><div class="ar">مخطط الوجبات</div></div>
+        <div class="feature" data-goto="lang"><b>Arabic &amp; English</b><span>Switch language anytime</span><div class="ar">عربي وإنجليزي</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="flow" style="padding:0">
+      <div style="position:absolute; left:64px; top:44px">
+        <div class="kicker">User Flow</div>
+        <h2 style="font-size:34px">How the user moves through the app <span class="ar" style="font-size:20px">&nbsp;مخطط التنقل</span></h2>
+      </div>
+      <div id="flow"></div>
+    </section>
+
+    <section class="slide" data-id="mvc">
+      <div class="kicker">Architecture</div>
+      <h2>Model &middot; View &middot; Controller</h2>
+      <div class="ar">هيكلية المشروع</div>
+      <div class="mvc">
+        <div class="layer" data-step="2">
+          <h3 class="orange">Models</h3>
+          <div class="role">The data of the app</div>
+          <ul>
+            <li>Recipe.cs <small>recipe data</small></li>
+            <li>ShoppingItem.cs <small>list item</small></li>
+            <li>MealPlanEntry.cs <small>day + meal</small></li>
+            <li>CalculatorModel.cs <small>inputs</small></li>
+            <li>AppData.cs <small>in-memory lists</small></li>
+          </ul>
+        </div>
+        <div class="layer" data-step="3">
+          <h3 class="orange">Views</h3>
+          <div class="role">The pages the user sees (Razor)</div>
+          <ul>
+            <li>Recipes/*.cshtml <small>6 pages</small></li>
+            <li>Shopping/Index <small>list</small></li>
+            <li>Calculator/Index <small>form</small></li>
+            <li>Planner/Index <small>table</small></li>
+            <li>Shared/_Layout <small>sidebar</small></li>
+          </ul>
+        </div>
+        <div class="layer" data-step="1">
+          <h3 class="orange">Controllers</h3>
+          <div class="role">Handle requests and pick the view</div>
+          <ul>
+            <li>RecipesController <small>CRUD + search</small></li>
+            <li>ShoppingController <small>add / remove</small></li>
+            <li>CalculatorController <small>calculate</small></li>
+            <li>PlannerController <small>set meal</small></li>
+            <li>HomeController <small>home + language</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-step" data-step="0">Browser request</div><div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step" data-step="1">Controller</div><div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step" data-step="2">Model</div><div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step" data-step="3">View</div><div class="pipe-arrow">&rarr;</div>
+        <div class="pipe-step" data-step="4">HTML page</div>
+        <button class="chip-btn play-btn" id="playMvc">Play request</button>
+      </div>
+    </section>
+
+    <div id="screens"></div>
+
+    <section class="slide" data-id="lang">
+      <div class="screen">
+        <div class="info">
+          <div class="kicker">Two Languages</div>
+          <h2>Arabic &amp; English</h2>
+          <div class="ar">عربي وإنجليزي</div>
+          <ul>
+            <li>One button in the sidebar switches the language</li>
+            <li>Arabic uses right-to-left layout</li>
+            <li>The choice is saved in a cookie</li>
+          </ul>
+          <p style="color:var(--muted); margin-top:18px; font-size:15px">Drag the slider to compare</p>
+        </div>
+        <div class="compare" id="compare">
+          <img src="screens/recipes-ar.png" alt="Arabic">
+          <img class="top" src="screens/recipes-en.png" alt="English">
+          <div class="handle"></div>
+          <span class="tag l">English</span>
+          <span class="tag r">العربية</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="end">
+      <div class="end">
+        <div class="kicker">Recipea</div>
+        <h1 style="margin-top:10px">Thank <span class="orange">You</span></h1>
+        <p class="ar" style="font-size:30px; margin-top:6px">شكراً لكم</p>
+        <p class="lead" style="margin-top:26px">Questions?</p>
+      </div>
+    </section>
+
+    <button class="arrow-btn" id="prev">&lsaquo;</button>
+    <button class="arrow-btn" id="next">&rsaquo;</button>
+    <div class="navbar" id="dots"></div>
+    <div class="counter" id="counter"></div>
+  </div>
+</div>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const screens = [
+  { id: 'landing', n: '01', title: 'Landing Page', ar: 'الصفحة الترحيبية', url: '/', shot: 'landing',
+    points: ['First page the user sees', 'Browse Recipes button opens the app'] },
+  { id: 'recipes', n: '02', title: 'All Recipes', ar: 'كل الوصفات', url: '/Recipes', shot: 'recipes',
+    points: ['Cards with image, rating, time and calories', 'Search by name or ingredient', 'Filter by category'],
+    tabs: [['All recipes', 'recipes', '/Recipes'], ['Filter: Dinner', 'search', '/Recipes?category=Dinner']] },
+  { id: 'details', n: '03', title: 'Recipe Details', ar: 'تفاصيل الوصفة', url: '/Recipes/Details/1', shot: 'details',
+    points: ['Image, rating, time and calories', 'Ingredients with checkboxes', 'Favorite, edit, delete', 'Add ingredients to the shopping list'] },
+  { id: 'create', n: '04', title: 'Add New Recipe', ar: 'إضافة وصفة', url: '/Recipes/Create', shot: 'create',
+    points: ['One form for add and edit', 'Each ingredient and step on a new line', 'Validation on required fields'] },
+  { id: 'favorites', n: '05', title: 'Favorites', ar: 'المفضلة', url: '/Recipes/Favorites', shot: 'favorites',
+    points: ['Recipes saved from the details page', 'Click a card to open it'] },
+  { id: 'shopping', n: '06', title: 'Shopping List', ar: 'قائمة التسوق', url: '/Shopping', shot: 'shopping',
+    points: ['Add items with a label', 'Mark items as bought', 'Remove items'] },
+  { id: 'calculator', n: '07', title: 'Calculator', ar: 'الحاسبة', url: '/Calculator', shot: 'calculator',
+    points: ['Calories per 100 g, amount and servings'], calc: true },
+  { id: 'planner', n: '08', title: 'Meal Planner', ar: 'مخطط الوجبات', url: '/Planner', shot: 'planner',
+    points: ['7 days and 3 meals', 'Pick a recipe for each meal', 'Saved when the selection changes'] }
+];
+
+let lang = 'en';
+const shotSrc = name => `screens/${name}-${lang}.png`;
+
+const screensHost = document.getElementById('screens');
+screens.forEach(s => {
+  const sec = document.createElement('section');
+  sec.className = 'slide';
+  sec.dataset.id = s.id;
+  sec.innerHTML = `
+    <div class="screen">
+      <div class="info">
+        <div class="kicker">Screen ${s.n}</div>
+        <h2>${s.title}</h2>
+        <div class="ar">${s.ar}</div>
+        <ul>${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        ${s.tabs ? `<div class="tabs">${s.tabs.map((t, i) => `<button class="chip-btn ${i === 0 ? 'on' : ''}" data-shot="${t[1]}" data-url="${t[2]}">${t[0]}</button>`).join('')}</div>` : ''}
+        ${s.calc ? `
+          <div class="calc">
+            <label>Calories (per 100 g)</label><input type="number" id="cCal" value="250">
+            <label>Amount (g)</label><input type="number" id="cAmt" value="200">
+            <label>Servings</label><input type="number" id="cSrv" value="2" min="1">
+            <div class="result">Total: <b id="cTotal"></b> kcal<br>Per serving: <b id="cPer"></b> kcal</div>
+          </div>` : ''}
+      </div>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><div class="url">localhost${s.url}</div></div>
+        <img class="shot" data-shot="${s.shot}" src="${shotSrc(s.shot)}" alt="${s.title}">
+      </div>
+    </div>`;
+  screensHost.before(sec);
+  if (s.tabs) {
+    sec.querySelectorAll('.tabs .chip-btn').forEach(b => b.addEventListener('click', () => {
+      sec.querySelectorAll('.tabs .chip-btn').forEach(x => x.classList.toggle('on', x === b));
+      const img = sec.querySelector('img.shot');
+      img.dataset.shot = b.dataset.shot;
+      img.src = shotSrc(b.dataset.shot);
+      sec.querySelector('.url').textContent = 'localhost' + b.dataset.url;
+    }));
+  }
+});
+screensHost.remove();
+
+const calcUpdate = () => {
+  const cal = +document.getElementById('cCal').value || 0;
+  const amt = +document.getElementById('cAmt').value || 0;
+  const srv = Math.max(1, +document.getElementById('cSrv').value || 1);
+  const total = Math.round(cal * amt / 100 * 10) / 10;
+  document.getElementById('cTotal').textContent = total;
+  document.getElementById('cPer').textContent = Math.round(total / srv * 10) / 10;
+};
+['cCal', 'cAmt', 'cSrv'].forEach(id => document.getElementById(id).addEventListener('input', calcUpdate));
+calcUpdate();
+
+const nodes = [
+  { id: 'landing', x: 62, y: 318, t: 'Landing', ar: 'الترحيب', shot: 'landing', go: 'landing' },
+  { id: 'recipes', x: 252, y: 318, t: 'All Recipes', ar: 'كل الوصفات', shot: 'recipes', go: 'recipes' },
+  { id: 'create', x: 452, y: 140, t: 'Add Recipe', ar: 'إضافة وصفة', shot: 'create', go: 'create' },
+  { id: 'details', x: 452, y: 318, t: 'Recipe Details', ar: 'تفاصيل الوصفة', shot: 'details', go: 'details' },
+  { id: 'search', x: 452, y: 496, t: 'Search & Filter', ar: 'البحث والتصنيف', shot: 'search', go: 'recipes' },
+  { id: 'favorites', x: 712, y: 100, t: 'Favorites', ar: 'المفضلة', shot: 'favorites', go: 'favorites' },
+  { id: 'shopping', x: 712, y: 244, t: 'Shopping List', ar: 'قائمة التسوق', shot: 'shopping', go: 'shopping' },
+  { id: 'calculator', x: 712, y: 388, t: 'Calculator', ar: 'الحاسبة', shot: 'calculator', go: 'calculator' },
+  { id: 'planner', x: 712, y: 532, t: 'Meal Planner', ar: 'مخطط الوجبات', shot: 'planner', go: 'planner' },
+  { id: 'help', x: 1010, y: 318, t: 'Help', ar: 'المساعدة', shot: 'help', go: null },
+  { id: 'lang', x: 1010, y: 140, t: 'Arabic / English', ar: 'تغيير اللغة', shot: 'recipes', go: 'lang', alt: true }
+];
+const edges = [
+  ['landing', 'recipes', 'Browse', 'mid'],
+  ['recipes', 'create', 'Add', 'end'],
+  ['recipes', 'details', 'View', 'end'],
+  ['recipes', 'search', 'Filter', 'end'],
+  ['create', 'details', 'Submit', 'down'],
+  ['details', 'favorites', 'Save', 'end', 632],
+  ['details', 'shopping', 'Ingredients', 'end', 632],
+  ['details', 'calculator', '', 'end', 632],
+  ['details', 'planner', 'Plan', 'end', 632],
+  ['search', 'details', '', 'up'],
+  ['favorites', 'help', '', 'end', 935],
+  ['shopping', 'help', '', 'end', 935],
+  ['calculator', 'help', '', 'end', 935],
+  ['planner', 'help', '', 'end', 935],
+  ['favorites', 'lang', '', 'end', 935]
+];
+const NW = 150, NH = 134;
+
+const flow = document.getElementById('flow');
+const svgNS = 'http://www.w3.org/2000/svg';
+const svg = document.createElementNS(svgNS, 'svg');
+svg.setAttribute('viewBox', '0 0 1280 720');
+svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f97316"/></marker></defs>`;
+flow.appendChild(svg);
+
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+nodes.forEach(n => {
+  const el = document.createElement('div');
+  el.className = 'node';
+  el.dataset.id = n.id;
+  el.style.left = n.x + 'px';
+  el.style.top = n.y + 'px';
+  el.innerHTML = `<img data-shot="${n.shot}" data-alt="${n.alt ? 1 : ''}" src="${n.alt ? `screens/${n.shot}-ar.png` : shotSrc(n.shot)}" alt=""><div class="lbl">${n.t}<div class="ar">${n.ar}</div></div>`;
+  el.addEventListener('click', () => n.go ? goTo(n.go) : openLightbox(shotSrc(n.shot)));
+  el.addEventListener('mouseenter', () => highlight(n.id));
+  el.addEventListener('mouseleave', () => highlight(null));
+  flow.appendChild(el);
+});
+
+const edgeEls = [];
+edges.forEach(([a, b, label, mode, midX]) => {
+  const A = byId[a], B = byId[b];
+  let d, lx, ly;
+  if (mode === 'down') {
+    const x = A.x + NW / 2;
+    d = `M${x},${A.y + NH} V${B.y - 2}`;
+    lx = x; ly = (A.y + NH + B.y) / 2;
+  } else if (mode === 'up') {
+    const x = A.x + NW / 2;
+    d = `M${x},${A.y} V${B.y + NH + 2}`;
+  } else {
+    const ax = A.x + NW, ay = A.y + NH / 2, bx = B.x - 2, by = B.y + NH / 2;
+    const mx = midX || (ax + bx) / 2;
+    d = Math.abs(ay - by) < 1 ? `M${ax},${ay} H${bx}` : `M${ax},${ay} H${mx} V${by} H${bx}`;
+    if (mode === 'mid') { lx = (ax + bx) / 2; ly = ay; } else { lx = (mx + bx) / 2; ly = by; }
+  }
+  const p = document.createElementNS(svgNS, 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('class', 'edge');
+  p.setAttribute('marker-end', 'url(#ah)');
+  p.dataset.a = a; p.dataset.b = b;
+  svg.appendChild(p);
+  let g = null;
+  if (label) {
+    g = document.createElementNS(svgNS, 'g');
+    g.setAttribute('class', 'elabel');
+    const w = label.length * 7 + 16;
+    g.innerHTML = `<rect x="${lx - w / 2}" y="${ly - 10}" width="${w}" height="20" rx="10"/><text x="${lx}" y="${ly + 4}" text-anchor="middle">${label}</text>`;
+    g.dataset.a = a; g.dataset.b = b;
+    svg.appendChild(g);
+  }
+  edgeEls.push({ p, g, a, b });
+});
+
+function highlight(id) {
+  flow.classList.toggle('hovering', !!id);
+  const linked = new Set([id]);
+  edgeEls.forEach(e => {
+    const on = id && (e.a === id || e.b === id);
+    e.p.classList.toggle('hl', !!on);
+    if (e.g) e.g.classList.toggle('hl', !!on);
+    if (on) { linked.add(e.a); linked.add(e.b); }
+  });
+  flow.querySelectorAll('.node').forEach(n => n.classList.toggle('hl', !!id && linked.has(n.dataset.id)));
+}
+
+function animateFlow() {
+  edgeEls.forEach((e, i) => {
+    const len = e.p.getTotalLength();
+    e.p.style.transition = 'none';
+    e.p.style.strokeDasharray = len;
+    e.p.style.strokeDashoffset = len;
+    if (e.g) e.g.style.opacity = 0;
+    e.p.getBoundingClientRect();
+    e.p.style.transition = `stroke-dashoffset .7s ease ${0.15 + i * 0.07}s`;
+    e.p.style.strokeDashoffset = 0;
+    if (e.g) { e.g.style.transition = `opacity .3s ease ${0.6 + i * 0.07}s`; e.g.style.opacity = 1; }
+  });
+}
+
+const layers = document.querySelectorAll('.layer');
+const pipeSteps = document.querySelectorAll('.pipe-step');
+let mvcTimer = null;
+function setStep(step) {
+  pipeSteps.forEach(s => s.classList.toggle('on', +s.dataset.step === step));
+  layers.forEach(l => l.classList.toggle('on', +l.dataset.step === step));
+}
+function playMvc() {
+  clearInterval(mvcTimer);
+  let step = 0;
+  setStep(step);
+  mvcTimer = setInterval(() => {
+    step++;
+    if (step > 4) { clearInterval(mvcTimer); setTimeout(() => setStep(-1), 900); return; }
+    setStep(step);
+  }, 900);
+}
+document.getElementById('playMvc').addEventListener('click', playMvc);
+layers.forEach(l => l.addEventListener('click', () => { clearInterval(mvcTimer); setStep(+l.dataset.step); }));
+
+const compare = document.getElementById('compare');
+const compareTop = compare.querySelector('.top');
+const compareHandle = compare.querySelector('.handle');
+let dragging = false;
+function setCompare(clientX) {
+  const r = compare.getBoundingClientRect();
+  const pct = Math.min(100, Math.max(0, (clientX - r.left) / r.width * 100));
+  compareTop.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  compareHandle.style.left = pct + '%';
+}
+compare.addEventListener('pointerdown', e => { dragging = true; compare.setPointerCapture(e.pointerId); setCompare(e.clientX); });
+compare.addEventListener('pointermove', e => { if (dragging) setCompare(e.clientX); });
+compare.addEventListener('pointerup', () => dragging = false);
+
+const lightbox = document.getElementById('lightbox');
+function openLightbox(src) { lightbox.querySelector('img').src = src; lightbox.classList.add('on'); }
+lightbox.addEventListener('click', () => lightbox.classList.remove('on'));
+document.addEventListener('click', e => {
+  if (e.target.matches('.browser img.shot')) openLightbox(e.target.src);
+  const f = e.target.closest('.feature');
+  if (f) goTo(f.dataset.goto);
+});
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.topbar .chip-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  document.querySelectorAll('img[data-shot]').forEach(img => { if (!img.dataset.alt) img.src = shotSrc(img.dataset.shot); });
+}
+document.querySelectorAll('.topbar .chip-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+const slides = [...document.querySelectorAll('.slide')];
+const dots = document.getElementById('dots');
+slides.forEach((s, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.title = s.dataset.id;
+  d.addEventListener('click', () => show(i));
+  dots.appendChild(d);
+});
+let current = 0;
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => {
+    s.classList.toggle('active', k === current);
+    s.classList.toggle('past', k < current);
+  });
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === current));
+  document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+  document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+  const id = slides[current].dataset.id;
+  if (id === 'flow') animateFlow();
+  if (id === 'mvc') setTimeout(playMvc, 500);
+  history.replaceState(null, '', '#' + id);
+}
+function goTo(id) {
+  const i = slides.findIndex(s => s.dataset.id === id);
+  if (i >= 0) show(i);
+}
+document.getElementById('prev').addEventListener('click', () => show(current - 1));
+document.getElementById('next').addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (lightbox.classList.contains('on')) { if (e.key === 'Escape') lightbox.classList.remove('on'); return; }
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(current + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+  if (e.key === 'f' || e.key === 'F') { try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())?.catch(() => {}); } catch (err) {} }
+});
+
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+
+addEventListener('hashchange', () => goTo(location.hash.slice(1)));
+const start = slides.findIndex(s => '#' + s.dataset.id === location.hash);
+show(start >= 0 ? start : 0);
+</script>
+</body>
+</html>

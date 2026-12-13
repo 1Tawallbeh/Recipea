@@ -1,0 +1,61 @@
+@model List<ShoppingItem>
+@{
+    ViewData["Title"] = L.T("Shopping List");
+    var labels = new[] { "Shopping", "Healthy", "Vegetables", "Meat", "Other" };
+}
+
+<h2 class="mb-3">@L.T("Shopping List")</h2>
+
+<form asp-action="Add" method="post" class="row g-2 mb-4 box mx-0">
+    <div class="col-md-6">
+        <input type="text" name="name" class="form-control" placeholder="@L.T("Item name")" required />
+    </div>
+    <div class="col-md-4">
+        <select name="label" class="form-select">
+            @foreach (var label in labels)
+            {
+                <option value="@label">@L.T(label)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-orange w-100">@L.T("Add")</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-secondary">@L.T("Your shopping list is empty.")</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L.T("Item")</th>
+                <th>@L.T("Label")</th>
+                <th>@L.T("Status")</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="@(item.IsBought ? "text-decoration: line-through;" : "")"><bdi>@item.Name</bdi></td>
+                    <td><span class="badge badge-cat">@L.T(item.Label)</span></td>
+                    <td>
+                        <form asp-action="Toggle" asp-route-id="@item.Id" method="post">
+                            <button class="btn btn-sm btn-outline-success">@(item.IsBought ? L.T("Bought") : L.T("Mark as bought"))</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post">
+                            <button class="btn btn-sm btn-outline-danger">@L.T("Remove")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

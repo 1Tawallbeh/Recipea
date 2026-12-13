@@ -1,0 +1,48 @@
+@model List<MealPlanEntry>
+@{
+    ViewData["Title"] = L.T("Meal Planner");
+    var days = (List<string>)ViewBag.Days;
+    var meals = (List<string>)ViewBag.Meals;
+    var recipes = (List<Recipe>)ViewBag.Recipes;
+}
+
+<h2 class="mb-3">@L.T("Meal Planner")</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th></th>
+                @foreach (var day in days)
+                {
+                    <th class="text-center">@L.T(day)</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var meal in meals)
+            {
+                <tr>
+                    <th>@L.T(meal)</th>
+                    @foreach (var day in days)
+                    {
+                        var entry = Model.FirstOrDefault(m => m.Day == day && m.Meal == meal);
+                        <td>
+                            <form asp-action="Set" method="post">
+                                <input type="hidden" name="day" value="@day" />
+                                <input type="hidden" name="meal" value="@meal" />
+                                <select name="recipeId" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="0">—</option>
+                                    @foreach (var r in recipes)
+                                    {
+                                        <option value="@r.Id" selected="@(entry?.RecipeId == r.Id)">@L.T(r.Name)</option>
+                                    }
+                                </select>
+                            </form>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

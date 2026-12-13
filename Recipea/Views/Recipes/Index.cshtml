@@ -1,0 +1,40 @@
+@model List<Recipe>
+@{
+    ViewData["Title"] = L.T("All Recipes");
+    var categories = (List<string>)ViewBag.Categories;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@L.T("All Recipes")</h2>
+    <a class="btn btn-orange" asp-action="Create">@L.T("+ New Recipe")</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="@L.T("Search by name or ingredient")" />
+    </div>
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">@L.T("All Categories")</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c" selected="@(c == (string?)ViewBag.Category)">@L.T(c)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-secondary w-100">@L.T("Search")</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-secondary">@L.T("No recipes found.")</p>
+}
+
+<div class="row">
+    @foreach (var recipe in Model)
+    {
+        <partial name="_RecipeCard" model="recipe" />
+    }
+</div>

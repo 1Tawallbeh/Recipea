@@ -1,0 +1,65 @@
+@model Recipe
+@{
+    var categories = (List<string>)ViewBag.Categories;
+}
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Name" class="form-label">@L.T("Name")</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Category" class="form-label">@L.T("Category")</label>
+        <select asp-for="Category" class="form-select">
+            <option value="">@L.T("-- Choose --")</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c">@L.T(c)</option>
+            }
+        </select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <label asp-for="Calories" class="form-label">@L.T("Calories")</label>
+        <input asp-for="Calories" class="form-control" />
+        <span asp-validation-for="Calories" class="text-danger"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="Rating" class="form-label">@L.T("Rating (1-5)")</label>
+        <input asp-for="Rating" class="form-control" />
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="Servings" class="form-label">@L.T("Servings")</label>
+        <input asp-for="Servings" class="form-control" />
+        <span asp-validation-for="Servings" class="text-danger"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="TimeMinutes" class="form-label">@L.T("Time (minutes)")</label>
+        <input asp-for="TimeMinutes" class="form-control" />
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">@L.T("Image URL")</label>
+    <input asp-for="ImageUrl" class="form-control" dir="ltr" />
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Ingredients" class="form-label">@L.T("Ingredients (one per line)")</label>
+        <textarea asp-for="Ingredients" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="Ingredients" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Instructions" class="form-label">@L.T("Instructions (one step per line)")</label>
+        <textarea asp-for="Instructions" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="Instructions" class="text-danger"></span>
+    </div>
+</div>

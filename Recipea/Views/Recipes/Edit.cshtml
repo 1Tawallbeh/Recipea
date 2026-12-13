@@ -1,0 +1,16 @@
+@model Recipe
+@{
+    ViewData["Title"] = L.T("Edit Recipe");
+}
+
+<h2 class="mb-3">@L.T("Edit Recipe")</h2>
+
+<form asp-action="Edit" method="post" class="box">
+    <partial name="_RecipeForm" model="Model" />
+    <button type="submit" class="btn btn-orange">@L.T("Save")</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">@L.T("Cancel")</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

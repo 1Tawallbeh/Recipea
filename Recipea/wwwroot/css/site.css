@@ -1,0 +1,136 @@
+@font-face {
+    font-family: 'Baloo Bhaijaan 2';
+    src: url('../fonts/BalooBhaijaan2-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Baloo Bhaijaan 2';
+    src: url('../fonts/BalooBhaijaan2-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'Baloo Bhaijaan 2';
+    src: url('../fonts/BalooBhaijaan2-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'Baloo Bhaijaan 2';
+    src: url('../fonts/BalooBhaijaan2-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Baloo Bhaijaan 2';
+    src: url('../fonts/BalooBhaijaan2-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+}
+
+:root {
+    --orange: #f97316;
+}
+
+body {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    background-color: #1a1f2b;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+}
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background-color: #141824;
+    border-inline-end: 1px solid #2a3040;
+    flex-shrink: 0;
+}
+
+.brand {
+    color: var(--orange);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.menu-title {
+    color: #7a8299;
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+}
+
+.side-link {
+    display: block;
+    color: #d0d4de;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.side-link:hover {
+    background-color: #2a3040;
+    color: white;
+}
+
+.recipe-card {
+    background-color: #232938;
+    border: 1px solid #2f3647;
+    overflow: hidden;
+}
+
+.recipe-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.recipe-img {
+    height: 170px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.recipe-img-placeholder {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2f3647;
+    color: #7a8299;
+}
+
+.details-img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+}
+
+.stars {
+    color: var(--orange);
+}
+
+.btn-orange {
+    background-color: var(--orange);
+    color: white;
+    border: none;
+}
+
+.btn-orange:hover {
+    background-color: #ea580c;
+    color: white;
+}
+
+.badge-cat {
+    background-color: #7c2d12;
+    color: #fdba74;
+}
+
+.box {
+    background-color: #232938;
+    border: 1px solid #2f3647;
+    border-radius: 8px;
+    padding: 20px;
+}
