@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: recipea
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
